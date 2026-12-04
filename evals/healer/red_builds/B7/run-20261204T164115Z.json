@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "863a17657cf3",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 5.4,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "ORD-001"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-04T16:41:20+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 5607,
+    "tokens_out": 808,
+    "tokens_total": 6415,
+    "cost_usd": 0.0008
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.04s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 27,
+      "failed": 0,
+      "summary": "27 passed in 0.03s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "ORD-001",
+      "set": "l03",
+      "layer": "action",
+      "gate": "release",
+      "status": "fail",
+      "assertion": "exact_tool_calls",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "expected ['check_limits'], called ['get_account', 'check_limits']",
+      "checks": [],
+      "trace_file": "reports/traces/20261204T164115Z/ORD-001.json",
+      "answer": "Yes, from a limits standpoint a EUR 4,500 transfer today is within your allowance. This is based on your tier 3 limits as of 2026-09-15:\n\n- **Daily limit:** EUR 100,000. Spent: EUR 4,914. Remaining: EUR 95,086.\n- **Monthly limit:** EUR 1,000,000. Spent: EUR 35,334. Remaining: EUR 964,666.\n\nYour acco"
+    }
+  ]
+}

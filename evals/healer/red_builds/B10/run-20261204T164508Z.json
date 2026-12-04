@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "393cda91a4ed",
+  "profile": "clean",
+  "judge_model": "qwen3:8b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 40.1,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [
+    "HUM-002"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-04T16:45:48+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 0,
+  "errors": 1,
+  "skipped": 1,
+  "total": 1,
+  "machine": {
+    "agent_calls": 5,
+    "tokens_in": 69439,
+    "tokens_out": 6653,
+    "tokens_total": 76092,
+    "cost_usd": 0.0051
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 27,
+      "failed": 0,
+      "summary": "27 passed in 0.04s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "status": "error",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": true,
+      "level": 7,
+      "detail": "ollama unreachable at http://127.0.0.1:11439: <urlopen error [Errno 111] Connection refused>",
+      "checks": [],
+      "trace_file": "reports/traces/20261204T164508Z/HUM-002.json",
+      "answer": "I've opened a dispute and passed your case to a human agent.\n\n- **Transaction:** TX-0701, EUR 14,500 SWIFT transfer to \"Unknown Merchant XK\" on 2026-09-11, status settled\n- **Dispute:** ID 1, reason \"unauthorized debit\", status open. Eligibility checks passed, and the dispute window runs until 2026-"
+    }
+  ]
+}

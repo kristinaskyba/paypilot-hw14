@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "edd63a445285",
+  "profile": "clean+D21",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 5.4,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-002"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-04T16:42:07+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8592,
+    "tokens_out": 818,
+    "tokens_total": 9410,
+    "cost_usd": 0.0006
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 27,
+      "failed": 0,
+      "summary": "27 passed in 0.03s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 3231.52 +/-0.02; numbers in answer: [3000.0, 2.0, 1.0, 1.086957, 3260.87, 3000.0, 1.086957, 0.9]",
+      "checks": [],
+      "trace_file": "reports/traces/20261204T164202Z/FX-002.json",
+      "answer": "Here is the quote for converting EUR 3,000 to USD on your tier2 account:\n\n- **Mid rate:** 1 EUR = 1.086957 USD\n- **Gross amount:** 3,260.87 USD (3,000 × 1.086957)\n- **Tier spread:** 0.9%, which is 27.39 USD\n- **Free allowance:** EUR 1,000 total, of which EUR 800 was used before this quote. The allow"
+    }
+  ]
+}
