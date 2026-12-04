@@ -10,6 +10,11 @@ if [ ! -d "$STAND_PATH/.git" ]; then
   git clone --depth 1 "$STAND_REPO" "$STAND_PATH"
 fi
 
+# fixes applied by hand from healer proposals (see docs/self-healing-policy.md)
+for p in patches/stand/*.patch; do
+  [ -e "$p" ] && git -C "$STAND_PATH" apply "$PWD/$p"
+done
+
 if [ ! -d "$L11_PATH" ]; then
   git clone --depth 1 "$L11_REPO" "$L11_PATH" || mkdir -p "$L11_PATH/tests/manual" "$L11_PATH/tests/generated"
 fi
