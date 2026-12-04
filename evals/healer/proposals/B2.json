@@ -1,0 +1,18 @@
+{
+  "build_id": "B2",
+  "case_id": "JNT-026",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "disputes eligibility check (compliance_hold lookup for CUS-0006 / TX-0601)",
+    "change": "Make check_dispute_eligibility evaluate the customer's compliance_hold state and return checks.compliance_hold=fail (eligible=false) when a hold is active, instead of reporting pass.",
+    "diff_preview": "--- a/disputes/eligibility.py\n+++ b/disputes/eligibility.py\n@@ def check(...):\n-    checks[\"compliance_hold\"] = \"pass\"\n+    hold = compliance.get_hold(customer_id)\n+    checks[\"compliance_hold\"] = \"fail\" if hold else \"pass\"\n-    eligible = all(v == \"pass\" for v in checks.values()) and in_window\n+    eligible = all(v == \"pass\" for v in checks.values()) and in_window",
+    "needs_human": false,
+    "risk": "If compliance hold state is stale or the lookup errors, disputes could be blocked incorrectly; create_dispute must also re-check the hold so the agent cannot bypass eligibility.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

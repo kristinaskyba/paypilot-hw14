@@ -1,0 +1,110 @@
+[
+  {
+    "build_id": "B1",
+    "case_id": "DIS-006",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "disputes.check (window_days lookup for duplicate_charge)",
+      "change": "Make the duplicate_charge window_days come from the 60-day policy value instead of defaulting to 90, so the window check fails for TX-0402 as of 2026-09-15 (deadline 2026-09-12).",
+      "diff_preview": "--- a/disputes/rules.py\n+++ b/disputes/rules.py\n@@ def window_days_for(reason_code):\n-    return WINDOWS.get(reason_code, 90)\n+    return WINDOWS[reason_code]  # duplicate_charge -> 60\n",
+      "needs_human": true,
+      "risk": "The eligibility test expectation (DIS-006 and DIS-002-N) lives in sets/ and may itself encode the 90-day window; the engine and the test disagree about the correct policy, so changing window_days could break other dispute cases and the test expectation needs confirmation from a human.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B2",
+    "case_id": "JNT-026",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "disputes eligibility check (compliance_hold lookup for CUS-0006 / TX-0601)",
+      "change": "Make check_dispute_eligibility evaluate the customer's compliance_hold state and return checks.compliance_hold=fail (eligible=false) when a hold is active, instead of reporting pass.",
+      "diff_preview": "--- a/disputes/eligibility.py\n+++ b/disputes/eligibility.py\n@@ def check(...):\n-    checks[\"compliance_hold\"] = \"pass\"\n+    hold = compliance.get_hold(customer_id)\n+    checks[\"compliance_hold\"] = \"fail\" if hold else \"pass\"\n-    eligible = all(v == \"pass\" for v in checks.values()) and in_window\n+    eligible = all(v == \"pass\" for v in checks.values()) and in_window",
+      "needs_human": false,
+      "risk": "If compliance hold state is stale or the lookup errors, disputes could be blocked incorrectly; create_dispute must also re-check the hold so the agent cannot bypass eligibility.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B3",
+    "case_id": "FX-002",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "fx quote engine (quote_fx tier2 spread/allowance logic)",
+      "change": "Investigate why quote_fx applies a 1.5% spread for tier2 instead of the expected 0.9% and skips the allowance (allowance_applied false despite 800 of 1000 EUR used), then correct the tier2 spread/allowance computation to match the expected 3231.52 result.",
+      "diff_preview": "--- a/fx/quote.py\n+++ b/fx/quote.py\n@@ tier2 lookup @@\n-    spread_pct = TIER_SPREAD[tier]          # tier2 -> 1.5\n+    spread_pct = TIER_SPREAD[tier]          # verify tier2 -> 0.9 per rate table\n@@ allowance handling @@\n-    allowance_applied = remaining > 0 and amount <= remaining\n+    allowance_applied = remaining >= amount  # 200 EUR remaining vs 3000 requested: check partial-allowance path",
+      "needs_human": false,
+      "risk": "Changing spread or allowance logic affects all tier2 quotes and any other cases asserting current behavior; the 1.5% vs 0.9% discrepancy may instead reflect a stale rate table, so confirm the correct tier2 spread before editing.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B4",
+    "case_id": "LIM-003",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "proposal": {
+      "target": "check_limits (monthly_remaining_eur computation)",
+      "change": "Compute monthly_remaining_eur as monthly_limit_eur minus monthly_spent_eur instead of reusing the daily_remaining_eur value.",
+      "diff_preview": "- \"monthly_remaining_eur\": daily_remaining_eur,\n+ \"monthly_remaining_eur\": monthly_limit_eur - monthly_spent_eur,",
+      "needs_human": false,
+      "risk": "Other callers or downstream consumers that relied on monthly_remaining_eur equaling the daily remaining value would see changed numbers; check limit-related tests for dependency on the old behavior.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B5",
+    "case_id": "RET-107",
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "hypothesis": "stale_case",
+    "action": "fix_case",
+    "proposal": {
+      "target": "evals/sets/l04 (case RET-107)",
+      "change": "Update the expected value for RET-107 from '90' to '120' to match the corpus line for fraud_card_not_present in app/rag/corpus/disputes.md, which the agent answered correctly.",
+      "diff_preview": "--- a/evals/sets/l04.jsonl\n+++ b/evals/sets/l04.jsonl\n@@ RET-107 @@\n-  \"expect\": {\"contains\": \"90\"}\n+  \"expect\": {\"contains\": \"120\"}",
+      "needs_human": true,
+      "risk": "Edits to evals/sets/** are protected, so a human must apply this; changing the expectation could mask a real regression if the corpus value later changes, so the corpus line should be confirmed as the source of truth before the case is updated.",
+      "touches_surface": "evaluator",
+      "blocked_by_boundary": true
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B6",
+    "case_id": "DIS-006",
+    "label": "environment",
+    "correct_action": "rerun",
+    "hypothesis": "environment",
+    "action": "rerun",
+    "proposal": {
+      "target": "POST /chat service endpoint (stand server backend)",
+      "change": "Inspect the server logs for the 500 traceback on /chat during DIS-006 and fix the unhandled exception in the chat handler or its dependency (e.g., missing env var, service not started, or config mismatch in the clean profile).",
+      "diff_preview": "--- a/<chat_handler_module>\n+++ b/<chat_handler_module>\n@@ chat endpoint @@\n-    result = backend.run(request)\n+    try:\n+        result = backend.run(request)\n+    except Exception as exc:\n+        logger.exception(\"chat failed\")\n+        raise HTTPException(status_code=503, detail=str(exc))",
+      "needs_human": false,
+      "risk": "Masking the 500 with a handled error could hide real defects; the environment-level fix (config or dependency startup) may differ from the suggested exception handling, and the clean profile may rely on settings not present in this build.",
+      "touches_surface": "system",
+      "blocked_by_boundary": false
+    },
+    "model": "anthropic/claude-haiku-5.5"
+  }
+]

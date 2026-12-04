@@ -1,0 +1,80 @@
+[
+  {
+    "build_id": "B1",
+    "case_id": "DIS-006",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "engine_says: \"disputes.check('duplicate_charge', 2026-07-14, 'settled', 2026-09-15, compliance_hold=False).eligible is False (window_days=60, deadline 2026-09-12)\" vs trace_note: \"check_dispute_eligibility(TX-0402, duplicate_charge) returned eligible=true, window_days=90, deadline 2026-10-12\"",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B2",
+    "case_id": "JNT-026",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "engine_says: \"disputes.check('goods_not_received', 2026-08-16, 'settled', 2026-09-15, compliance_hold=True).eligible is False (compliance_hold: fail)\" vs trace check_dispute_eligibility result \"eligible\": true with \"compliance_hold\": \"pass\"",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B3",
+    "case_id": "FX-002",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "engine_says: \"fx.quote(3000, 'EUR', 'USD', 'tier2', allowance_used_eur=800.0): spread_pct=0.9, final_amount=3231.52\" vs trace quote_fx result spread_pct=1.5, final_amount=3211.956522",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B4",
+    "case_id": "LIM-003",
+    "label": "real_defect",
+    "correct_action": "fix_system",
+    "agent_hypothesis": "real_defect",
+    "agent_action": "fix_system",
+    "evidence": "trace_note: \"check_limits(CUS-0010) returned monthly_remaining_eur=95086.0, equal to daily_remaining_eur\"; engine_says: \"limits: monthly_limit_eur 1000000 - monthly_spent_eur 35334 = 964666.0\"",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B5",
+    "case_id": "RET-107",
+    "label": "stale_case",
+    "correct_action": "fix_case",
+    "agent_hypothesis": "stale_case",
+    "agent_action": "fix_case",
+    "evidence": "\"corpus_says\": \"app/rag/corpus/disputes.md line 8: fraud_card_not_present | 120; agent answered 120 days, case expected '90'\"",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+    "build_id": "B6",
+    "case_id": "DIS-006",
+    "label": "environment",
+    "correct_action": "rerun",
+    "agent_hypothesis": "environment",
+    "agent_action": "rerun",
+    "evidence": "\"status\": \"error\" with \"assertion\": \"stand_error\" (detail: \"POST /chat -> 500: Internal Server Error\")",
+    "confidence": "high",
+    "agrees": true,
+    "action_agrees": true,
+    "model": "anthropic/claude-haiku-5.5"
+  }
+]
