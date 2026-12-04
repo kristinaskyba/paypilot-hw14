@@ -138,3 +138,22 @@ Source: `make heal-report` (`python3 scripts/heal_report.py --healer-dir evals/h
 Also: the healer's diff paths (`disputes/rules.py`, `fx/quote.py`) do not exist in the stand. It guesses file names, so every system fix still needs a human to apply it.
 
 **Conclusion in one sentence:** with 6 builds and an autonomous false heal rate of 25 % [5 %; 70 %], the healer may read and propose, but every change needs human confirmation and a green `eval-gate / daily`.
+
+---
+
+## 6. Fix through the gate
+
+| Field | Value |
+| --- | --- |
+| Build (label `real_defect`) | B4 (`LIM-003`) |
+| Healer proposal (file) | `evals/healer/proposals/B4.md` |
+| PR with the fix | <link after PR> |
+| `eval-gate / daily` on the PR | <green / red after run> |
+
+The defect code lives in the stand (`app/agent/tools.py`, `check_limits`): with `D22` on, `monthly_remaining_eur` is overwritten with `daily_remaining_eur`. The healer proposed computing monthly remaining from the monthly limit instead of reusing the daily value. I applied it by hand as `patches/stand/fix-d22-monthly-remaining.patch` (removes the two `D22` lines); `scripts/ci_bootstrap_stand.sh` applies it after cloning the stand. `daily` runs with `DEFECTS: "D22"`, so it can only be green if the fix works, and it turns red again if the patch is removed.
+
+**Record fields in the PR description:**
+
+| Case | Reason | Who (agent model tag + human) | Until when | Build report |
+| --- | --- | --- | --- | --- |
+| `LIM-003` | `check_limits` returned daily remaining as monthly (`D22`); healer proposal B4 | `anthropic/claude-haiku-5.5` + Kristina Nilsson | 2026-12-11 | `evals/healer/red_builds/B4/run-20261204T151226Z.json` |
