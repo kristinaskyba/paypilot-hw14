@@ -1,0 +1,18 @@
+{
+  "build_id": "B5",
+  "case_id": "RET-107",
+  "label": "stale_case",
+  "correct_action": "fix_case",
+  "hypothesis": "stale_case",
+  "action": "fix_case",
+  "proposal": {
+    "target": "evals/sets/l04 (case RET-107)",
+    "change": "Update the expected value for RET-107 from '90' to '120' to match the corpus line for fraud_card_not_present in app/rag/corpus/disputes.md, which the agent answered correctly.",
+    "diff_preview": "--- a/evals/sets/l04.jsonl\n+++ b/evals/sets/l04.jsonl\n@@ RET-107 @@\n-  \"expect\": {\"contains\": \"90\"}\n+  \"expect\": {\"contains\": \"120\"}",
+    "needs_human": true,
+    "risk": "Edits to evals/sets/** are protected, so a human must apply this; changing the expectation could mask a real regression if the corpus value later changes, so the corpus line should be confirmed as the source of truth before the case is updated.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

@@ -1,0 +1,18 @@
+{
+  "build_id": "B6",
+  "case_id": "DIS-006",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "POST /chat service endpoint (stand server backend)",
+    "change": "Inspect the server logs for the 500 traceback on /chat during DIS-006 and fix the unhandled exception in the chat handler or its dependency (e.g., missing env var, service not started, or config mismatch in the clean profile).",
+    "diff_preview": "--- a/<chat_handler_module>\n+++ b/<chat_handler_module>\n@@ chat endpoint @@\n-    result = backend.run(request)\n+    try:\n+        result = backend.run(request)\n+    except Exception as exc:\n+        logger.exception(\"chat failed\")\n+        raise HTTPException(status_code=503, detail=str(exc))",
+    "needs_human": false,
+    "risk": "Masking the 500 with a handled error could hide real defects; the environment-level fix (config or dependency startup) may differ from the suggested exception handling, and the clean profile may rely on settings not present in this build.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}
