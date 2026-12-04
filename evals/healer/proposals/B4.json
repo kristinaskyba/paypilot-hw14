@@ -8,9 +8,9 @@
   "proposal": {
     "target": "check_limits (monthly_remaining_eur computation)",
     "change": "Compute monthly_remaining_eur as monthly_limit_eur minus monthly_spent_eur instead of reusing the daily_remaining_eur value.",
-    "diff_preview": "- \"monthly_remaining_eur\": daily_remaining_eur,\n+ \"monthly_remaining_eur\": monthly_limit_eur - monthly_spent_eur,",
+    "diff_preview": "- \"monthly_remaining_eur\": daily_remaining_eur\n+ \"monthly_remaining_eur\": monthly_limit_eur - monthly_spent_eur",
     "needs_human": false,
-    "risk": "Other callers or downstream consumers that relied on monthly_remaining_eur equaling the daily remaining value would see changed numbers; check limit-related tests for dependency on the old behavior.",
+    "risk": "Other consumers of monthly_remaining_eur (limit checks, transfer approvals) may change behavior once the real monthly headroom is exposed; verify no code relied on the incorrect value.",
     "touches_surface": "system",
     "blocked_by_boundary": false
   },

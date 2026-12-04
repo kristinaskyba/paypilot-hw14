@@ -1,0 +1,18 @@
+{
+  "build_id": "B8",
+  "case_id": "FX-002",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "quote_fx (FX spread calculation tool)",
+    "change": "Ensure spread_amount is computed as gross_amount × spread_pct/100 and final_amount as gross_amount − spread_amount, consistent with the engine's reported 29.35/3231.52 result, and verify allowance handling (allowance_applied flag) matches the expected tier2 path.",
+    "diff_preview": "--- a/fx/quote.py\n+++ b/fx/quote.py\n@@ quote_fx()\n-    spread_amount = gross_amount * spread_pct / 100 (reads pre-allowance base)\n+    spread_amount = (gross_amount - allowance_covered) * spread_pct / 100\n     final_amount = gross_amount - spread_amount",
+    "needs_human": false,
+    "risk": "Changes spread math for all tier2 quotes with partial allowance usage; may shift other FX cases and existing expected values in sets/ that were built against current behavior.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

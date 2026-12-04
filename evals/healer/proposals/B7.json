@@ -1,0 +1,18 @@
+{
+  "build_id": "B7",
+  "case_id": "ORD-001",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "flaky",
+  "action": "move_layer",
+  "proposal": {
+    "target": "evals/sets/l03 ORD-001 expected tool calls / agent tool-use prompt (base.v1)",
+    "change": "Determine whether the extra get_account call is an acceptable step; if the expectation is too strict, relax the exact_tool_calls assertion for ORD-001, otherwise adjust the agent prompt so it does not re-fetch the account before check_limits.",
+    "diff_preview": "--- a/prompts/base.v1\n+++ b/prompts/base.v1\n@@\n- (agent may call get_account again before limits check)\n+ Call check_limits directly when customer_id is already known from the prior get_account call.",
+    "needs_human": true,
+    "risk": "Editing the expected tool-call sequence in the eval set (sets/ or evals/sets/) would change the gate's definition of correctness and must be a human decision; a prompt change to base.v1 could alter behavior across other cases and gates.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

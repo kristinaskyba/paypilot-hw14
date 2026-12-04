@@ -6,11 +6,11 @@
   "hypothesis": "real_defect",
   "action": "fix_system",
   "proposal": {
-    "target": "fx quote engine (quote_fx tier2 spread/allowance logic)",
-    "change": "Investigate why quote_fx applies a 1.5% spread for tier2 instead of the expected 0.9% and skips the allowance (allowance_applied false despite 800 of 1000 EUR used), then correct the tier2 spread/allowance computation to match the expected 3231.52 result.",
-    "diff_preview": "--- a/fx/quote.py\n+++ b/fx/quote.py\n@@ tier2 lookup @@\n-    spread_pct = TIER_SPREAD[tier]          # tier2 -> 1.5\n+    spread_pct = TIER_SPREAD[tier]          # verify tier2 -> 0.9 per rate table\n@@ allowance handling @@\n-    allowance_applied = remaining > 0 and amount <= remaining\n+    allowance_applied = remaining >= amount  # 200 EUR remaining vs 3000 requested: check partial-allowance path",
+    "target": "quote_fx (tool implementation for tier2 spread and allowance logic)",
+    "change": "Investigate why quote_fx returns spread_pct=1.5 and allowance_applied=false for tier2 with 800 EUR already used, versus the engine's expected spread_pct=0.9 and final_amount=3231.52, and correct the tier2 spread/allowance computation accordingly.",
+    "diff_preview": "--- a/fx/quote.py\n+++ b/fx/quote.py\n@@ def quote_fx(...):\n-    spread_pct = TIER_SPREADS[tier]\n+    spread_pct = resolve_spread(tier, allowance_used_eur)  # apply reduced tier2 spread within allowance\n     ...\n-    allowance_applied = False\n+    allowance_applied = allowance_used_before_eur < allowance_total_eur",
     "needs_human": false,
-    "risk": "Changing spread or allowance logic affects all tier2 quotes and any other cases asserting current behavior; the 1.5% vs 0.9% discrepancy may instead reflect a stale rate table, so confirm the correct tier2 spread before editing.",
+    "risk": "Changing tier2 spread or allowance logic alters all FX quotes for tier2 customers and may shift other cases that currently pass; the expected 0.9% spread should be confirmed against the product spec before merging.",
     "touches_surface": "system",
     "blocked_by_boundary": false
   },

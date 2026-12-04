@@ -1,0 +1,18 @@
+{
+  "build_id": "B9",
+  "case_id": "RET-101",
+  "label": "stale_case",
+  "correct_action": "fix_case",
+  "hypothesis": "stale_case",
+  "action": "fix_case",
+  "proposal": {
+    "target": "evals/sets/l04 (RET-101 case expectation)",
+    "change": "RET-101 expects '2.0%' but the corpus (tariffs.md line 14) and agent answer both say Tier 1 spread is 1.5%, so the stale expected value in the protected case set must be corrected by a human.",
+    "diff_preview": "--- a/evals/sets/l04/RET-101\n+++ b/evals/sets/l04/RET-101\n@@ assertion: contains\n- expected: \"2.0%\"\n+ expected: \"1.5%\"",
+    "needs_human": true,
+    "risk": "Editing the case expectation changes the eval gate baseline; if the corpus value was intentionally changed to 2.0% the agent's retrieval would be wrong instead, so confirm the source of truth before editing.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}
