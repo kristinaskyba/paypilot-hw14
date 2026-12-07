@@ -173,7 +173,9 @@ Also: the healer's diff paths (`disputes/rules.py`, `fx/quote.py`) do not exist 
 | PR with the fix | [PR #4](https://github.com/kristinaskyba/paypilot-hw14/pull/4) (merged) |
 | `eval-gate / daily` on the PR | green, [run 47377064981](https://github.com/kristinaskyba/paypilot-hw14/actions/runs/47377064981): report `profile=clean+D22`, 36/36 passed, `LIM-003` pass |
 
-The defect code lives in the stand (`app/agent/tools.py`, `check_limits`): with `D22` on, `monthly_remaining_eur` is overwritten with `daily_remaining_eur`. The healer proposed computing monthly remaining from the monthly limit instead of reusing the daily value. I applied it by hand as `patches/stand/fix-d22-monthly-remaining.patch` (removes the two `D22` lines); `scripts/ci_bootstrap_stand.sh` applies it after cloning the stand. `daily` runs with `DEFECTS: "D22"`, so it can only be green if the fix works, and it turns red again if the patch is removed.
+The defect code lives in the stand (`app/agent/tools.py`, `check_limits`): with `D22` on, `monthly_remaining_eur` is overwritten with `daily_remaining_eur`. The healer proposed computing monthly remaining from the monthly limit instead of reusing the daily value. I applied it by hand as `patches/stand/fix-d22-monthly-remaining.patch` (removes the two `D22` lines); `scripts/ci_bootstrap_stand.sh` applies it after cloning the stand.
+
+**One-time demonstration in PR #4:** for that PR only, `daily` ran with `DEFECTS: "D22"`, so it could only be green if the fix works: 36/36 passed, `LIM-003` pass. That gate setting was merged by mistake; it is a gate change and breaks policy row 5. [PR #7](https://github.com/kristinaskyba/paypilot-hw14/pull/7) set `DEFECTS: ""` back on `main`, so `daily` again runs the normal clean profile. The patch stays.
 
 **Record fields in the PR description:**
 
